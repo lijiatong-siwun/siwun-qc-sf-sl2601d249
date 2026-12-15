@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电箱检测报告 SL2601D249-SF-0001</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin:0; padding:0; background:#eef1f5; color:#1c2430;
+         font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;
+         font-size:15px; line-height:1.5; }
+  .wrap { max-width:860px; margin:0 auto; padding:14px; }
+  .head { background:#fff; border-radius:12px; padding:18px 16px 14px; text-align:center;
+           box-shadow:0 1px 4px rgba(0,0,0,.06); }
+  .company { font-size:17px; font-weight:700; letter-spacing:.5px; }
+  .sub { color:#7a869a; font-size:13px; margin-top:2px; }
+  .title { font-size:20px; font-weight:700; margin:12px 0 4px; }
+  .badge { display:inline-block; margin:6px 0 2px; padding:6px 26px; border-radius:999px;
+            font-size:22px; font-weight:800; letter-spacing:4px; }
+  .badge.pass { background:#e7f7ec; color:#12803c; border:2px solid #12803c; }
+  .badge.fail { background:#fdeaea; color:#c62828; border:2px solid #c62828; }
+  .sec { background:#fff; border-radius:12px; margin-top:12px; padding:14px 14px 6px;
+          box-shadow:0 1px 4px rgba(0,0,0,.06); }
+  .sec h2 { font-size:15px; margin:0 0 10px; padding-left:9px; border-left:4px solid #2f6fed; }
+  .sec h3 { font-size:14px; margin:16px 0 8px; color:#34405a; }
+  .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:8px 12px; }
+  .cell { display:flex; flex-direction:column; background:#f7f9fc; border-radius:8px; padding:8px 10px; }
+  .cell .k { font-size:12px; color:#8a94a6; }
+  .cell .v { font-size:15px; font-weight:600; word-break:break-all; }
+  .tb { width:100%; border-collapse:collapse; font-size:13px; }
+  .tb th { background:#f0f3f8; color:#5a667c; font-weight:600; padding:7px 6px;
+            text-align:left; white-space:nowrap; border-bottom:1px solid #dfe4ec; }
+  .tb td { padding:7px 6px; border-bottom:1px solid #eef1f5; vertical-align:top; }
+  .tb tr:last-child td { border-bottom:none; }
+  .tb .c { text-align:center; white-space:nowrap; }
+  .tb .t { font-size:11px; color:#9aa4b6; white-space:nowrap; }
+  .tb .detail { color:#41506a; word-break:break-word; }
+  .tb .code { font-family:ui-monospace,Menlo,Consolas,monospace; white-space:nowrap; }
+  .tb .src { color:#9aa4b6; font-size:12px; }
+  .ok { color:#12803c; } .bad { color:#c62828; } .skip { color:#9aa4b6; }
+  .combo { margin:6px 0 0; font-weight:600; color:#34405a; }
+  .failbox { background:#fdeaea; color:#c62828; border-radius:8px; padding:8px 10px; margin-bottom:8px; }
+  .cardbox { margin:10px 0 4px; }
+  .cardbox summary { cursor:pointer; color:#2f6fed; font-size:13px; }
+  .chips { margin-top:8px; }
+  .chip { display:inline-block; background:#f0f4fb; border-radius:6px; padding:3px 8px;
+           margin:0 6px 6px 0; font-size:12px; font-family:ui-monospace,Consolas,monospace; }
+  .empty { color:#9aa4b6; }
+  .foot { text-align:center; color:#9aa4b6; font-size:12px; padding:16px 4px 24px; }
+  @media (max-width:640px) {
+    /* 手机恢复原本的多列紧凑表格，只把字号/留白缩小；
+       全部列都在同一屏内，不再一行一项拖很长。用户可双指放大看细节。 */
+    .wrap { padding:6px; }
+    .head { padding:10px 8px 8px; }
+    .company { font-size:13px; line-height:1.3; word-break:break-all; }
+    .title { font-size:16px; margin:6px 0 2px; }
+    .badge { font-size:17px; padding:4px 16px; letter-spacing:2px; }
+    .sub { font-size:11px; }
+    .sec { margin-top:7px; padding:8px 6px 4px; }
+    .sec h2 { font-size:12px; margin-bottom:5px; }
+    .sec h3 { font-size:11px; margin:8px 0 4px; }
+    .grid { grid-template-columns:repeat(2,1fr); gap:4px 6px; }
+    .cell { padding:4px 5px; }
+    .cell .k { font-size:9px; }
+    .cell .v { font-size:11px; }
+    /* 固定列宽，保证“耗时/完成时间/数据来源”等右侧列不被挤出屏幕 */
+    .tb { font-size:9px; table-layout:fixed; }
+    .tb th { padding:3px 1px; font-size:9px; white-space:normal; }
+    .tb td { padding:3px 1px; word-break:break-word; overflow-wrap:anywhere; }
+    .tb .c, .tb .code { white-space:normal; }
+    .tb .t { font-size:8px; }
+    .tb .src { font-size:8px; }
+    .tb .detail { font-size:9px; }
+    .tb.steps th:nth-child(1), .tb.steps td:nth-child(1) { width:6%; }
+    .tb.steps th:nth-child(2), .tb.steps td:nth-child(2) { width:15%; }
+    .tb.steps th:nth-child(3), .tb.steps td:nth-child(3) { width:7%; }
+    .tb.steps th:nth-child(4), .tb.steps td:nth-child(4) { width:39%; }
+    .tb.steps th:nth-child(5), .tb.steps td:nth-child(5) { width:10%; }
+    .tb.steps th:nth-child(6), .tb.steps td:nth-child(6) { width:23%; }
+    .tb.params th:nth-child(1), .tb.params td:nth-child(1) { width:5%; }
+    .tb.params th:nth-child(2), .tb.params td:nth-child(2) { width:12%; }
+    .tb.params th:nth-child(3), .tb.params td:nth-child(3) { width:19%; }
+    .tb.params th:nth-child(4), .tb.params td:nth-child(4) { width:9%; }
+    .tb.params th:nth-child(5), .tb.params td:nth-child(5) { width:9%; }
+    .tb.params th:nth-child(6), .tb.params td:nth-child(6) { width:10%; }
+    .tb.params th:nth-child(7), .tb.params td:nth-child(7) { width:36%; }
+    .tb .src { font-size:9px; }
+    .tb .detail { font-size:10px; }
+    .combo { font-size:12px; }
+    .failbox { font-size:11px; padding:6px 8px; }
+    .cardbox summary { font-size:11px; }
+    .chip { font-size:10px; padding:2px 6px; margin:0 4px 4px 0; }
+    .foot { font-size:10px; padding:12px 2px 18px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="head">
+    <div class="company">广东信源物流设备有限公司（02.01.1084）</div>
+    <div class="sub">电箱自动检测 · 质检记录</div>
+    <div class="title">电箱检测报告</div>
+    <div class="badge pass">合 格</div>
+  </div>
+
+  <div class="sec">
+    <h2>基本信息</h2>
+    <div class="grid"><div class="cell"><span class="k">记录编号</span><span class="v">SL2601D249-SF-0001</span></div><div class="cell"><span class="k">电箱品号</span><span class="v">2133DX18841</span></div><div class="cell"><span class="k">客户</span><span class="v">顺丰</span></div><div class="cell"><span class="k">设备机型</span><span class="v">550*400*250，顺丰2026年基础型变频3.0kw（汇川MD605A）</span></div><div class="cell"><span class="k">滚筒类型</span><span class="v">异步</span></div><div class="cell"><span class="k">功率</span><span class="v">3.0</span></div><div class="cell"><span class="k">检测人</span><span class="v">李晓林</span></div><div class="cell"><span class="k">结论</span><span class="v">合格</span></div></div>
+  </div>
+
+  <div class="sec">
+    <h2>图号与时间</h2>
+    <div class="grid"><div class="cell"><span class="k">系统图号</span><span class="v">33DX-0220-2026S1D-002</span></div><div class="cell"><span class="k">特征图号</span><span class="v">S3ZH1-G3Da-V1.1</span></div><div class="cell"><span class="k">工号</span><span class="v">SL2601D249</span></div><div class="cell"><span class="k">台号</span><span class="v">0001</span></div><div class="cell"><span class="k">开始时间</span><span class="v">2026-12-15 09:28:59</span></div><div class="cell"><span class="k">完成时间</span><span class="v">2026-12-15 09:30:14</span></div><div class="cell"><span class="k">通过步骤</span><span class="v">13 / 13</span></div><div class="cell"><span class="k">检测日期</span><span class="v">2026-12-15</span></div></div>
+    
+  </div>
+
+  <div class="sec">
+    <h2>检测步骤（13 / 13 通过）</h2>
+    
+    <table class="tb steps"><thead><tr><th>步</th><th>检测项</th><th>结果</th><th>明细</th><th>耗时s</th><th>完成时间</th></tr></thead><tbody><tr><td class="c" data-label="步">0</td><td data-label="检测项">选客户+机型+功率</td><td class="c ok" data-label="结果"><b>✓</b></td><td class="detail" data-label="明细">基准卡 MD605A-4T9R5B-WL(4kW)</td><td class="c" data-label="耗时s">0.01</td><td class="c t" data-label="完成时间">2026-12-15 09:28:59</td></tr><tr><td class="c" data-label="步">1</td><td data-label="检测项">工号/目录/通讯/基线</td><td class="c ok" data-label="结果"><b>✓</b></td><td class="detail" data-label="明细">基线 DI_X1_FAULT=1,DI_X2_RUN=0,DI_X3_LOCAL=1,DI_X4_CHECK=1,DI_X5_RETRACT=0,DI_X6_FIRE=0（本地/远程开关当前在【远程】位；不用管位置，第4步会让你打到本地、第7步打到远程）</td><td class="c" data-label="耗时s">0.01</td><td class="c t" data-label="完成时间">2026-12-15 09:28:59</td></tr><tr><td class="c" data-label="步">2</td><td data-label="检测项">参数核对</td><td class="c ok" data-label="结果"><b>✓</b></td><td class="detail" data-label="明细">数据来源：真实变频器（RTU 读回）；核对 24 项全部一致（含调谐值）；记录表附全部 24 项设定值</td><td class="c" data-label="耗时s">0.13</td><td class="c t" data-label="完成时间">2026-12-15 09:28:59</td></tr><tr><td class="c" data-label="步">3</td><td data-label="检测项">故障检测（拔线法）</td><td class="c ok" data-label="结果"><b>✓</b></td><td class="detail" data-label="明细">故障触发并恢复：DI_X1_FAULT=0；DI_X1_FAULT=1（电机线已复接、故障已复位）</td><td class="c" data-label="耗时s">30.12</td><td class="c t" data-label="完成时间">2026-12-15 09:29:29</td></tr><tr><td class="c" data-label="步">4</td><td data-label="检测项">打到本地</td><td class="c ok" data-label="结果"><b>✓</b></td><td class="detail" data-label="明细">DI_X3_LOCAL=0</td><td class="c" data-label="耗时s">3.05</td><td class="c t" data-label="完成时间">2026-12-15 09:29:32</td></tr><tr><td class="c" data-label="步">5</td><td data-label="检测项">本地正转</td><td class="c ok" data-label="结果"><b>✓</b></td><td class="detail" data-label="明细">X2=1（运行应为1）、U0-07=0b0001（DI1=1、DI2=0）</td><td class="c" data-label="耗时s">1.57</td><td class="c t" data-label="完成时间">2026-12-15 09:29:34</td></tr><tr><td class="c" data-label="步">6</td><td data-label="检测项">本地反转</td><td class="c ok" data-label="结果"><b>✓</b></td><td class="detail" data-label="明细">X2=1（运行应为1）、U0-07=0b0010（DI2=1、DI1=0）</td><td class="c" data-label="耗时s">23.72</td><td class="c t" data-label="完成时间">2026-12-15 09:29:57</td></tr><tr><td class="c" data-label="步">7</td><td data-label="检测项">打到远程</td><td class="c ok" data-label="结果"><b>✓</b></td><td class="detail" data-label="明细">DI_X3_LOCAL=1</td><td class="c" data-label="耗时s">6.1</td><td class="c t" data-label="完成时间">2026-12-15 09:30:04</td></tr><tr><td class="c" data-label="步">8</td><td data-label="检测项">远程启动</td><td class="c ok" data-label="结果"><b>✓</b></td><td class="detail" data-label="明细">DI_X2_RUN=1，电流 1.36A ≤ 7.80A</td><td class="c" data-label="耗时s">6.12</td><td class="c t" data-label="完成时间">2026-12-15 09:30:10</td></tr><tr><td class="c" data-label="步">9</td><td data-label="检测项">中速（自动）</td><td class="c ok" data-label="结果"><b>✓</b></td><td class="detail" data-label="明细">频率 41.3Hz（基准 50Hz，变化 17%），DI3=1、DI4=0</td><td class="c" data-label="耗时s">1.41</td><td class="c t" data-label="完成时间">2026-12-15 09:30:11</td></tr><tr><td class="c" data-label="步">10</td><td data-label="检测项">低速（自动）</td><td class="c ok" data-label="结果"><b>✓</b></td><td class="detail" data-label="明细">频率 31.6Hz（基准 50Hz，变化 37%），DI4=1、DI3=0</td><td class="c" data-label="耗时s">1.45</td><td class="c t" data-label="完成时间">2026-12-15 09:30:13</td></tr><tr><td class="c" data-label="步">11</td><td data-label="检测项">停止（自动）</td><td class="c ok" data-label="结果"><b>✓</b></td><td class="detail" data-label="明细">X2=0、频率=0.3Hz 已停机</td><td class="c" data-label="耗时s">0.92</td><td class="c t" data-label="完成时间">2026-12-15 09:30:13</td></tr><tr><td class="c" data-label="步">12</td><td data-label="检测项">合格/记录落盘</td><td class="c ok" data-label="结果"><b>✓</b></td><td class="detail" data-label="明细">已落盘 SL2601D249-SF-0001</td><td class="c" data-label="耗时s">0.04</td><td class="c t" data-label="完成时间">2026-12-15 09:30:14</td></tr></tbody></table>
+  </div>
+
+  <div class="sec">
+    <h2>变频器参数核对</h2>
+    <table class="tb params"><thead><tr><th>序号</th><th>参数</th><th>名称</th><th>设定值</th><th>读回值</th><th>结果</th><th>数据来源</th></tr></thead><tbody><tr><td class="c" data-label="序号">1</td><td class="code" data-label="参数">*F0-01</td><td data-label="名称">控制方式选择</td><td class="c" data-label="设定值">2</td><td class="c" data-label="读回值">2</td><td class="c ok" data-label="结果"><b>一致</b></td><td class="src" data-label="数据来源">真实变频器（RTU 读回）</td></tr><tr><td class="c" data-label="序号">2</td><td class="code" data-label="参数">F0-03</td><td data-label="名称">主命令来源</td><td class="c" data-label="设定值">1</td><td class="c" data-label="读回值">1</td><td class="c ok" data-label="结果"><b>一致</b></td><td class="src" data-label="数据来源">真实变频器（RTU 读回）</td></tr><tr><td class="c" data-label="序号">3</td><td class="code" data-label="参数">*F0-10</td><td data-label="名称">端子DI1</td><td class="c" data-label="设定值">1</td><td class="c" data-label="读回值">1</td><td class="c ok" data-label="结果"><b>一致</b></td><td class="src" data-label="数据来源">真实变频器（RTU 读回）</td></tr><tr><td class="c" data-label="序号">4</td><td class="code" data-label="参数">F0-11</td><td data-label="名称">端子DI2</td><td class="c" data-label="设定值">2</td><td class="c" data-label="读回值">2</td><td class="c ok" data-label="结果"><b>一致</b></td><td class="src" data-label="数据来源">真实变频器（RTU 读回）</td></tr><tr><td class="c" data-label="序号">5</td><td class="code" data-label="参数">F0-12</td><td data-label="名称">端子DI3</td><td class="c" data-label="设定值">12</td><td class="c" data-label="读回值">12</td><td class="c ok" data-label="结果"><b>一致</b></td><td class="src" data-label="数据来源">真实变频器（RTU 读回）</td></tr><tr><td class="c" data-label="序号">6</td><td class="code" data-label="参数">F0-13</td><td data-label="名称">端子DI4</td><td class="c" data-label="设定值">13</td><td class="c" data-label="读回值">13</td><td class="c ok" data-label="结果"><b>一致</b></td><td class="src" data-label="数据来源">真实变频器（RTU 读回）</td></tr><tr><td class="c" data-label="序号">7</td><td class="code" data-label="参数">F0-29</td><td data-label="名称">主频率来源</td><td class="c" data-label="设定值">6</td><td class="c" data-label="读回值">6</td><td class="c ok" data-label="结果"><b>一致</b></td><td class="src" data-label="数据来源">真实变频器（RTU 读回）</td></tr><tr><td class="c" data-label="序号">8</td><td class="code" data-label="参数">F0-48</td><td data-label="名称">加速时间</td><td class="c" data-label="设定值">1</td><td class="c" data-label="读回值">1</td><td class="c ok" data-label="结果"><b>一致</b></td><td class="src" data-label="数据来源">真实变频器（RTU 读回）</td></tr><tr><td class="c" data-label="序号">9</td><td class="code" data-label="参数">F0-49</td><td data-label="名称">减速时间</td><td class="c" data-label="设定值">1</td><td class="c" data-label="读回值">1</td><td class="c ok" data-label="结果"><b>一致</b></td><td class="src" data-label="数据来源">真实变频器（RTU 读回）</td></tr><tr><td class="c" data-label="序号">10</td><td class="code" data-label="参数">F1-00</td><td data-label="名称">电机类型选择</td><td class="c" data-label="设定值">0</td><td class="c" data-label="读回值">0</td><td class="c ok" data-label="结果"><b>一致</b></td><td class="src" data-label="数据来源">真实变频器（RTU 读回）</td></tr><tr><td class="c" data-label="序号">11</td><td class="code" data-label="参数">F1-01</td><td data-label="名称">电机额定功率</td><td class="c" data-label="设定值">3</td><td class="c" data-label="读回值">3</td><td class="c ok" data-label="结果"><b>一致</b></td><td class="src" data-label="数据来源">真实变频器（RTU 读回）</td></tr><tr><td class="c" data-label="序号">12</td><td class="code" data-label="参数">*F1-03</td><td data-label="名称">电机额定电压</td><td class="c" data-label="设定值">380</td><td class="c" data-label="读回值">380</td><td class="c ok" data-label="结果"><b>一致</b></td><td class="src" data-label="数据来源">真实变频器（RTU 读回）</td></tr><tr><td class="c" data-label="序号">13</td><td class="code" data-label="参数">F1-04</td><td data-label="名称">电机额定电流</td><td class="c" data-label="设定值">6.5</td><td class="c" data-label="读回值">6.5</td><td class="c ok" data-label="结果"><b>一致</b></td><td class="src" data-label="数据来源">真实变频器（RTU 读回）</td></tr><tr><td class="c" data-label="序号">14</td><td class="code" data-label="参数">F1-06</td><td data-label="名称">电机额定频率</td><td class="c" data-label="设定值">50</td><td class="c" data-label="读回值">50</td><td class="c ok" data-label="结果"><b>一致</b></td><td class="src" data-label="数据来源">真实变频器（RTU 读回）</td></tr><tr><td class="c" data-label="序号">16</td><td class="code" data-label="参数">F1-10</td><td data-label="名称">电机最大频率</td><td class="c" data-label="设定值">60</td><td class="c" data-label="读回值">60</td><td class="c ok" data-label="结果"><b>一致</b></td><td class="src" data-label="数据来源">真实变频器（RTU 读回）</td></tr><tr><td class="c" data-label="序号">17</td><td class="code" data-label="参数">F2-22</td><td data-label="名称">正向上限频率数字设定（百分比）</td><td class="c" data-label="设定值">120</td><td class="c" data-label="读回值">120</td><td class="c ok" data-label="结果"><b>一致</b></td><td class="src" data-label="数据来源">真实变频器（RTU 读回）</td></tr><tr><td class="c" data-label="序号">18</td><td class="code" data-label="参数">F2-23</td><td data-label="名称">反向上限频率数字设定（百分比）</td><td class="c" data-label="设定值">-120</td><td class="c" data-label="读回值">-120</td><td class="c ok" data-label="结果"><b>一致</b></td><td class="src" data-label="数据来源">真实变频器（RTU 读回）</td></tr><tr><td class="c" data-label="序号">19</td><td class="code" data-label="参数">F2-26</td><td data-label="名称">正向下限频率数字设定（百分比）</td><td class="c" data-label="设定值">60</td><td class="c" data-label="读回值">60</td><td class="c ok" data-label="结果"><b>一致</b></td><td class="src" data-label="数据来源">真实变频器（RTU 读回）</td></tr><tr><td class="c" data-label="序号">20</td><td class="code" data-label="参数">F2-27</td><td data-label="名称">反向下限频率数字设定（百分比）</td><td class="c" data-label="设定值">-60</td><td class="c" data-label="读回值">-60</td><td class="c ok" data-label="结果"><b>一致</b></td><td class="src" data-label="数据来源">真实变频器（RTU 读回）</td></tr><tr><td class="c" data-label="序号">21</td><td class="code" data-label="参数">b8-09</td><td data-label="名称">（多段指令0）（百分比）</td><td class="c" data-label="设定值">100</td><td class="c" data-label="读回值">100</td><td class="c ok" data-label="结果"><b>一致</b></td><td class="src" data-label="数据来源">真实变频器（RTU 读回）</td></tr><tr><td class="c" data-label="序号">22</td><td class="code" data-label="参数">b8-10</td><td data-label="名称">（多段指令1）（百分比）</td><td class="c" data-label="设定值">80</td><td class="c" data-label="读回值">80</td><td class="c ok" data-label="结果"><b>一致</b></td><td class="src" data-label="数据来源">真实变频器（RTU 读回）</td></tr><tr><td class="c" data-label="序号">23</td><td class="code" data-label="参数">b8-11</td><td data-label="名称">（多段指令2）（百分比）</td><td class="c" data-label="设定值">60</td><td class="c" data-label="读回值">60</td><td class="c ok" data-label="结果"><b>一致</b></td><td class="src" data-label="数据来源">真实变频器（RTU 读回）</td></tr><tr><td class="c" data-label="序号">24</td><td class="code" data-label="参数">*E1-00</td><td data-label="名称">（继电器1输出）</td><td class="c" data-label="设定值">2</td><td class="c" data-label="读回值">2</td><td class="c ok" data-label="结果"><b>一致</b></td><td class="src" data-label="数据来源">真实变频器（RTU 读回）</td></tr><tr><td class="c" data-label="序号">25</td><td class="code" data-label="参数">*E1-04</td><td data-label="名称">（输出端子DO）</td><td class="c" data-label="设定值">1</td><td class="c" data-label="读回值">1</td><td class="c ok" data-label="结果"><b>一致</b></td><td class="src" data-label="数据来源">真实变频器（RTU 读回）</td></tr></tbody></table>
+    
+    <details class="cardbox"><summary>基准参数卡（点击展开）</summary><div class="chips"><span class="chip">F0-03=1</span><span class="chip">F0-10=1</span><span class="chip">F0-11=2</span><span class="chip">F0-12=12</span><span class="chip">F0-13=13</span><span class="chip">F0-29=6</span><span class="chip">F0-48=1</span><span class="chip">F1-03=380</span><span class="chip">E1-00=2</span><span class="chip">E1-04=1</span><span class="chip">b8-09=100</span><span class="chip">b8-10=80</span><span class="chip">b8-11=60</span><span class="chip">F0-01=2</span><span class="chip">F1-00=0</span><span class="chip">F2-22=120</span><span class="chip">F2-23=-120</span><span class="chip">F2-26=60</span><span class="chip">F2-27=-60</span><span class="chip">vfd=MD605A-4T9R5B-WL(4kW)</span><span class="chip">F1-01=3</span><span class="chip">F1-04=6.5</span><span class="chip">F1-06=50</span><span class="chip">F1-10=60</span><span class="chip">F0-49=1</span></div></details>
+  </div>
+
+  <div class="foot">
+    本报告由电箱自动检测台生成 · 编号 SL2601D249-SF-0001<br>
+    生成时间 2026-12-15 09:30:14
+  </div>
+</div>
+</body>
+</html>
